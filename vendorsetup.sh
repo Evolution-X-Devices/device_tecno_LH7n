@@ -1,12 +1,17 @@
 #!/bin/bash
 
-echo "- Applying Aperture Mediatek HFPS Mode Patch"
-cd packages/apps/Aperture
-curl https://github.com/Nothing-2A/android_packages_apps_Aperture/commit/9509277efc852ad8bdcce204e0d9cfe104b6d190.patch | git am || {
-  RET=$?
+RET=0
+echo "- Applying fenrir compatiblity patches"
+cd system/core
+curl https://raw.githubusercontent.com/MillenniumOSS/patches/refs/heads/sixteen/system/core/0001-libfs_avb-Allow-LKs-patched-with-fenrir-to-boot-on-A.patch | git am || {
+  RET=1
   git am --abort >/dev/null 2>&1
 }
-cd ../../../
+curl https://raw.githubusercontent.com/MillenniumOSS/patches/refs/heads/sixteen/system/core/0002-fastbootd-Always-return-false-for-GetDeviceLockStatu.patch | git am || {
+  RET=1
+  git am --abort >/dev/null 2>&1
+}
+cd ../../
 
 if [ $RET -ne 0 ]; then
   echo "ERROR: Patch is not applied! Maybe it's already patched, or you'll have to adapt it to this specific rom source?"
