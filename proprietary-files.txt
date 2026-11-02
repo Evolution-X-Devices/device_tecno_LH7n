@@ -906,7 +906,6 @@ vendor/lib64/libarm_gralloc_properties_sysprop.so
 # vendor/lib64/libgpuwork.so
 vendor/lib64/liblibarm_mali_config_sysprops.so
 vendor/lib64/libaal_cust.so
-vendor/lib64/libaal_key.so
 vendor/lib64/libaal_mtk.so
 vendor/lib64/libdre.so
 vendor/lib64/libOpenCL.so
