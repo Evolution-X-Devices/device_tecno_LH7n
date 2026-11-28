@@ -40,5 +40,5 @@
     "target_path": "hardware/millennium",
     "remote": "github-non-los",
     "branch": "bka"
-  },
+  }
 ]
